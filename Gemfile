@@ -19,7 +19,7 @@ gem "jbuilder"
 
 gem 'devise'
 gem 'pundit'
-gem 'view_component', '~> 3.2'
+gem 'view_component', '~> 4.1'
 gem 'image_processing', '~> 1.2' 
 
 # Gemfile
