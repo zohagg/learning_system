@@ -1,0 +1,101 @@
+<div style="max-width: 700px; margin: 40px auto; background: #FFFFFF; border: 1px solid #DAD8C6; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); padding: 36px;">
+  
+  <h1 style="
+    font-size: 26px;
+    font-weight: 800;
+    color: #2F2F2F;
+    border-bottom: 3px solid #B7B89F;
+    display: inline-block;
+    padding-bottom: 6px;
+    margin-bottom: 28px;
+  ">
+    New Note for <%= @course.name %>
+  </h1>
+
+  <%= form_with(model: [:teacher, @course, @note], local: true, html: { multipart: true }) do |form| %>
+
+    <!-- Title -->
+    <div style="margin-bottom: 20px;">
+      <%= form.label :title, "Title", style: "display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;" %>
+      <%= form.text_field :title,
+          style: '
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #DAD8C6;
+            border-radius: 8px;
+            background: #F8F7F2;
+            font-size: 15px;
+            color: #2F2F2F;
+            outline: none;
+          ',
+          onfocus: "this.style.border='1px solid #6E7759'",
+          onblur: "this.style.border='1px solid #DAD8C6'"
+      %>
+    </div>
+
+    <!-- Content -->
+    <div style="margin-bottom: 20px;">
+      <%= form.label :content, "Content", style: "display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;" %>
+      <%= form.text_area :content,
+          rows: 6,
+          style: '
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #DAD8C6;
+            border-radius: 8px;
+            background: #F8F7F2;
+            font-size: 15px;
+            color: #2F2F2F;
+            resize: vertical;
+            outline: none;
+          ',
+          onfocus: "this.style.border='1px solid #6E7759'",
+          onblur: "this.style.border='1px solid #DAD8C6'"
+      %>
+    </div>
+
+    <!-- File Upload -->
+    <div style="margin-bottom: 24px;">
+      <%= form.label :attachments, "Upload Files", style: "display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;" %>
+      <%= form.file_field :attachments,
+          multiple: true,
+          style: '
+            width: 100%;
+            padding: 8px;
+            border: 1px dashed #B7B89F;
+            border-radius: 8px;
+            background: #F8F7F2;
+            cursor: pointer;
+          ',
+          onchange: "this.style.border='1px solid #6E7759'"
+      %>
+    </div>
+
+    <!-- Submit Button -->
+    <div style="margin-top: 30px;">
+      <%= form.submit "Create Note",
+          style: '
+            background: #6E7759;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+          ',
+          onmouseover: "this.style.background='#5E6650'",
+          onmouseout: "this.style.background='#6E7759'"
+      %>
+    </div>
+  <% end %>
+
+  <!-- Back link -->
+  <div style="margin-top: 28px;">
+    <%= link_to " Back to Notes",
+        teacher_course_notes_path(@course),
+        style: "color:#6E7759; font-weight:700; text-decoration:none;"
+    %>
+  </div>
+
+</div>

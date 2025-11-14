@@ -1,0 +1,2 @@
+module Recruiters::UsersHelper
+end

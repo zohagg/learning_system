@@ -1,0 +1,154 @@
+<div style="
+  max-width: 950px;
+  margin: 40px auto;
+  background: #FFFFFF;
+  border: 1px solid #B7B89F;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  padding: 40px;
+">
+
+  <!-- Course Header -->
+  <h1 style="
+    font-size: 26px;
+    font-weight: 800;
+    color: #2F2F2F;
+    border-bottom: 3px solid #B7B89F;
+    display: inline-block;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  ">
+    <%= @course.name %>
+  </h1>
+
+  <p style="
+    color: #555;
+    font-size: 15px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+  ">
+    <%= @course.description %>
+  </p>
+
+  <!-- Only show this button to teachers -->
+  <% if current_user.teacher? %>
+    <div style="margin-bottom: 20px; text-align: right;">
+      <%= link_to "View Enrolled Students",
+          teacher_course_students_path(@course),
+          style: "
+            background-color:#6E7759;
+            color:white;
+            font-weight:600;
+            padding:10px 18px;
+            border-radius:8px;
+            text-decoration:none;
+          ",
+          onmouseover: "this.style.backgroundColor='#586046'",
+          onmouseout: "this.style.backgroundColor='#6E7759'"
+      %>
+    </div>
+  <% end %>
+
+  <!-- Assignments Section -->
+  <h2 style="font-size: 20px; font-weight: 700; color: #2F2F2F; margin-bottom: 10px;">
+    Assignments
+  </h2>
+
+  <% if current_user.teacher? %>
+    <%= link_to "New Assignment",
+      new_teacher_course_assignment_path(@course),
+      style: "color:#6E7759; font-weight:600; text-decoration:none;" %>
+  <% end %>
+
+  <ul style="margin-top: 18px; list-style:none; padding:0;">
+    <% @assignments.each do |assignment| %>
+      <li style="
+        border: 1px solid #DADBC7;
+        background: #F8F7F2;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+      ">
+        <strong style="font-size:16px; color:#2F2F2F;"><%= assignment.title %></strong>
+        <p style="font-size:14px; color:#555;"><%= assignment.description %></p>
+
+        <% if assignment.files.attached? %>
+          <p style="font-weight:600; color:#6E7759;">Files:</p>
+          <ul style="list-style:none; padding:0;">
+            <% assignment.files.each do |file| %>
+              <li style="display:flex; gap:12px;">
+                <%= link_to "View", rails_blob_path(file, disposition: "inline"),
+                    target: "_blank", style: "color:#2F6E3E; font-weight:600;" %>
+                <%= link_to "Download", rails_blob_path(file, disposition: "attachment"),
+                    style: "color:#3B6EC6; font-weight:600;" %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+
+        <% if current_user.teacher? %>
+          <div style="margin-top:10px;">
+            <%= button_to "Delete", teacher_course_assignment_path(@course, assignment),
+                method: :delete,
+                data: { turbo_confirm: "Are you sure?" },
+                style: "background:none; border:none; color:#B03328; font-weight:600; cursor:pointer;" %>
+          </div>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+  <!-- Notes Section -->
+  <h2 style="font-size: 20px; font-weight: 700; color: #2F2F2F; margin-bottom: 10px;">
+    Notes
+  </h2>
+
+  <% if current_user.teacher? %>
+    <%= link_to "New Note",
+      new_teacher_course_note_path(@course),
+      style: "color:#6E7759; font-weight:600; text-decoration:none;" %>
+  <% end %>
+
+  <ul style="margin-top: 18px; list-style:none; padding:0;">
+    <% @notes.each do |note| %>
+      <li style="
+        border: 1px solid #DADBC7;
+        background: #F8F7F2;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+      ">
+        <strong style="font-size:16px; color:#2F2F2F;"><%= note.title %></strong>
+        <p style="font-size:14px; color:#555;"><%= note.content %></p>
+
+        <% if note.attachments.attached? %>
+          <p style="font-weight:600; color:#6E7759;">Files:</p>
+          <ul style="list-style:none; padding:0;">
+            <% note.attachments.each do |file| %>
+              <li style="display:flex; gap:12px;">
+                <%= link_to "View", rails_blob_path(file, disposition: "inline"),
+                    target: "_blank", style: "color:#2F6E3E; font-weight:600;" %>
+                <%= link_to "Download", rails_blob_path(file, disposition: "attachment"),
+                    style: "color:#3B6EC6; font-weight:600;" %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+
+        <% if current_user.teacher? %>
+          <div style="margin-top:10px;">
+            <%= button_to "Delete", teacher_course_note_path(@course, note),
+                method: :delete,
+                data: { turbo_confirm: "Are you sure?" },
+                style: "background:none; border:none; color:#B03328; font-weight:600; cursor:pointer;" %>
+
+          </div>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+   <%= link_to " Back", request.referer || recruiters_dashboard_path,
+      style: "color:#6E7759; font-weight:600; text-decoration:none;",
+      onmouseover: "this.style.textDecoration='underline'" %>
+</div>
+

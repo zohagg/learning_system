@@ -1,0 +1,88 @@
+<div style="
+  max-width: 600px;
+  margin: 60px auto;
+  background: #FFFFFF;
+  border: 1px solid #B7B89F;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  padding: 40px 50px;
+">
+
+  <h1 style="
+    font-size: 26px;
+    font-weight: 800;
+    color: #2F2F2F;
+    border-bottom: 3px solid #B7B89F;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 30px;
+  ">
+    Edit User
+  </h1>
+
+  <%= form_with model: [:recruiters, @user], local: true do |f| %>
+
+    <!-- Name -->
+    <div style="margin-bottom: 20px;">
+      <%= f.label :name, "Name", style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;' %>
+      <%= f.text_field :name, style: 'width:100%; padding:10px 14px; border:1px solid #B7B89F; border-radius:8px; background:#F8F7F2; font-size:15px; color:#2F2F2F; outline:none; transition:0.3s;', onfocus: "this.style.borderColor='#6E7759'", onblur: "this.style.borderColor='#B7B89F'" %>
+    </div>
+
+    <!-- Email -->
+    <div style="margin-bottom: 20px;">
+      <%= f.label :email, "Email", style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;' %>
+      <%= f.email_field :email, style: 'width:100%; padding:10px 14px; border:1px solid #B7B89F; border-radius:8px; background:#F8F7F2; font-size:15px; color:#2F2F2F; outline:none; transition:0.3s;', onfocus: "this.style.borderColor='#6E7759'", onblur: "this.style.borderColor='#B7B89F'" %>
+    </div>
+
+    <!-- Role -->
+    <div style="margin-bottom: 20px;">
+      <%= f.label :role, "Role", style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;' %>
+      <%= f.select :role, options_for_select([["Student","student"], ["Teacher","teacher"]], @user.role), style: 'width:100%; padding:10px 14px; border:1px solid #B7B89F; border-radius:8px; background:#F8F7F2; font-size:15px; color:#2F2F2F; outline:none;' %>
+    </div>
+
+    <!-- Roll / Teacher ID -->
+    <div style="margin-bottom: 20px;">
+      <%= f.label (@user.role == 'teacher' ? :teacher_id : :roll_no), (@user.role == 'teacher' ? "Teacher ID" : "Roll No"), style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;' %>
+      <%= f.text_field :roll_no, value: @user.roll_no, style: 'width:100%; padding:10px 14px; border:1px solid #B7B89F; border-radius:8px; background:#F8F7F2; font-size:15px; color:#2F2F2F; outline:none; transition:0.3s;', onfocus: "this.style.borderColor='#6E7759'", onblur: "this.style.borderColor='#B7B89F'" %>
+    </div>
+
+    <!-- Date of Admission / Hire Date -->
+    <div style="margin-bottom: 20px;">
+      <%= f.label (@user.role == 'teacher' ? :hire_date : :date_of_admission), (@user.role == 'teacher' ? "Hire Date" : "Date of Admission"), style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;' %>
+      <%= f.date_select :date_of_admission, default: @user.date_of_admission, style: 'width:100%; padding:10px 14px; border:1px solid #B7B89F; border-radius:8px; background:#F8F7F2; font-size:15px; color:#2F2F2F; outline:none;' %>
+    </div>
+
+    <!-- Department -->
+    <div style="margin-bottom: 20px;">
+      <%= f.label :department, "Department", style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;' %>
+      <%= f.text_field :department, style: 'width:100%; padding:10px 14px; border:1px solid #B7B89F; border-radius:8px; background:#F8F7F2; font-size:15px; color:#2F2F2F; outline:none; transition:0.3s;', onfocus: "this.style.borderColor='#6E7759'", onblur: "this.style.borderColor='#B7B89F'" %>
+    </div>
+
+    <!-- Password -->
+    <div style="margin-bottom: 20px;">
+      <%= f.label :password, "Password", style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;' %>
+      <%= f.password_field :password, autocomplete: "new-password", style: 'width:100%; padding:10px 14px; border:1px solid #B7B89F; border-radius:8px; background:#F8F7F2; font-size:15px; color:#2F2F2F; outline:none;' %>
+    </div>
+
+    <!-- Password Confirmation -->
+    <div style="margin-bottom: 25px;">
+      <%= f.label :password_confirmation, "Password Confirmation", style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;' %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", style: 'width:100%; padding:10px 14px; border:1px solid #B7B89F; border-radius:8px; background:#F8F7F2; font-size:15px; color:#2F2F2F; outline:none;' %>
+    </div>
+
+    <!-- Submit Button -->
+    <div style="text-align: center; margin-top: 10px;">
+      <%= f.submit "Update User", 
+          style: "background-color:#6E7759; color:white; padding:10px 25px; border-radius:10px; border:none; font-weight:600; cursor:pointer; transition:0.3s;",
+          onmouseover: "this.style.backgroundColor='#555F45'",
+          onmouseout: "this.style.backgroundColor='#6E7759'" %>
+    </div>
+
+  <% end %>
+
+  <!-- Back Link -->
+  <div style="margin-top: 25px; text-align: center;">
+    <%= link_to ' Back to Users', recruiters_users_path, style: 'color:#6E7759; font-weight:700; text-decoration:none; transition:0.2s;', onmouseover: "this.style.textDecoration='underline'", onmouseout: "this.style.textDecoration='none'" %>
+  </div>
+
+</div>

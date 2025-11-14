@@ -1,0 +1,105 @@
+<div style="
+  max-width: 700px;
+  margin: 60px auto;
+  background: #FFFFFF;
+  border: 1px solid #B7B89F;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  padding: 40px 50px;
+">
+
+  <h1 style="
+    font-size: 26px;
+    font-weight: 800;
+    color: #2F2F2F;
+    border-bottom: 3px solid #B7B89F;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 25px;
+  ">
+    New Course
+  </h1>
+
+  <%= form_with model: [:teacher, @course], local: true do |f| %>
+    
+    <!-- Course Name -->
+    <div style="margin-bottom: 20px;">
+      <%= f.label :name,
+        "Course Name",
+        style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;'
+      %>
+      <%= f.text_field :name,
+        style: '
+          width:100%;
+          padding:10px 14px;
+          border:1px solid #B7B89F;
+          border-radius:8px;
+          background:#F8F7F2;
+          font-size:15px;
+          color:#2F2F2F;
+          outline:none;
+          transition:0.3s;
+        ',
+        onfocus: "this.style.borderColor='#6E7759'",
+        onblur: "this.style.borderColor='#B7B89F'"
+      %>
+    </div>
+
+    <!-- Course Description -->
+    <div style="margin-bottom: 25px;">
+      <%= f.label :description,
+        "Description",
+        style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;'
+      %>
+      <%= f.text_area :description,
+        rows: 5,
+        style: '
+          width:100%;
+          padding:10px 14px;
+          border:1px solid #B7B89F;
+          border-radius:8px;
+          background:#F8F7F2;
+          font-size:15px;
+          color:#2F2F2F;
+          resize:none;
+          outline:none;
+          transition:0.3s;
+        ',
+        onfocus: "this.style.borderColor='#6E7759'",
+        onblur: "this.style.borderColor='#B7B89F'"
+      %>
+    </div>
+
+    <!-- Submit Button -->
+    <%= f.submit "Create Course",
+      style: "
+        background:#6E7759;
+        color:white;
+        padding:10px 30px;
+        border-radius:8px;
+        font-weight:700;
+        border:none;
+        cursor:pointer;
+        transition:0.3s;
+        display:block;
+      ",
+      onmouseover: "this.style.background='#5E6650'",
+      onmouseout: "this.style.background='#6E7759'"
+    %>
+
+    <!-- Back Link -->
+    <div style="margin-top:25px;">
+      <%= link_to ' Back to My Courses',
+        teacher_courses_path,
+        style: '
+          color:#6E7759;
+          font-weight:700;
+          text-decoration:none;
+          transition:0.2s;
+        ',
+        onmouseover: "this.style.textDecoration='underline'",
+        onmouseout: "this.style.textDecoration='none'"
+      %>
+    </div>
+  <% end %>
+</div>

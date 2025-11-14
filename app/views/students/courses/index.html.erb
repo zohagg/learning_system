@@ -1,0 +1,112 @@
+<div style="
+  max-width: 950px;
+  margin: 40px auto;
+  background: #FFFFFF;
+  border: 1px solid #B7B89F;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  padding: 40px;
+">
+
+ 
+  <h1 style="
+    font-size: 26px;
+    font-weight: 800;
+    color: #2F2F2F;
+    border-bottom: 3px solid #B7B89F;
+    display: inline-block;
+    padding-bottom: 6px;
+    margin-bottom: 24px;
+  ">
+    Available Courses
+  </h1>
+
+  <% if @courses.any? %>
+    <ul style="list-style:none; padding:0; margin:0;">
+      <% @courses.each do |course| %>
+        <li style="
+          border: 1px solid #DADBC7;
+          background: #F8F7F2;
+          border-radius: 12px;
+          padding: 20px;
+          margin-bottom: 20px;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+          transition: all 0.2s ease;
+        "
+        onmouseover="this.style.boxShadow='0 6px 16px rgba(0,0,0,0.1)'"
+        onmouseout="this.style.boxShadow='0 4px 10px rgba(0,0,0,0.04)'">
+
+          <!-- Course Title & Description -->
+          <h2 style="font-size:20px; font-weight:700; color:#2F2F2F; margin-bottom:6px;">
+            <%= course.name %>
+          </h2>
+          <p style="color:#555; font-size:15px; margin-bottom:6px;"><%= course.description %></p>
+          <p style="font-size:14px; color:#6E7759; margin-bottom:10px;">
+             Teacher:
+            <span style="font-weight:600; color:#2F2F2F;"><%= course.teacher.email %></span>
+          </p>
+
+          <!-- Enrollment Section -->
+          <div style="margin-top:12px;">
+            <% enrollment = course.enrollments.find_by(student: current_user) %>
+
+            <% if enrollment %>
+              <% case enrollment.status %>
+              <% when Enrollment::STATUS_PENDING %>
+                <span style="
+                  background:#F7EFC3;
+                  color:#6E7759;
+                  padding:6px 12px;
+                  border-radius:20px;
+                  font-size:13px;
+                  font-weight:600;
+                ">⏳ Pending</span>
+
+              <% when Enrollment::STATUS_APPROVED %>
+                <span style="
+                  background:#4C7C59;
+                  color:#fff;
+                  padding:6px 12px;
+                  border-radius:20px;
+                  font-size:13px;
+                  font-weight:600;
+                ">✅ Enrolled</span>
+
+              <% when Enrollment::STATUS_REJECTED %>
+                <span style="
+                  background:#B03328;
+                  color:#fff;
+                  padding:6px 12px;
+                  border-radius:20px;
+                  font-size:13px;
+                  font-weight:600;
+                "> Rejected</span>
+              <% end %>
+
+            <% else %>
+              <%= button_to "Register",
+                  register_students_course_path(course),
+                  method: :post,
+                  style: "
+                    background:#6E7759;
+                    color:#fff;
+                    padding:8px 16px;
+                    border-radius:10px;
+                    font-weight:600;
+                    font-size:14px;
+                    border:none;
+                    cursor:pointer;
+                    box-shadow:0 3px 6px rgba(0,0,0,0.1);
+                  ",
+                  onmouseover: "this.style.background='#2F2F2F'",
+                  onmouseout: "this.style.background='#6E7759'"
+              %>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p style="color:#555; font-size:16px;">No courses available for registration.</p>
+  <% end %>
+</div>

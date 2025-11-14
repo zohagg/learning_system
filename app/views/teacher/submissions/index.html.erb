@@ -1,0 +1,89 @@
+<div style="
+  max-width: 1000px;
+  margin: 40px auto;
+  background: #FFFFFF;
+  border: 1px solid #DAD8C6;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 36px;
+">
+
+  <!-- Title -->
+  <h1 style="
+    font-size: 28px;
+    font-weight: 800;
+    color: #2F2F2F;
+    border-bottom: 3px solid #B7B89F;
+    display: inline-block;
+    padding-bottom: 6px;
+    margin-bottom: 24px;
+  ">
+    Submissions for: <%= @assignment.title %>
+  </h1>
+
+  <!-- Submissions Table -->
+  <table style="width: 100%; border-collapse: collapse; font-size: 16px;">
+    <thead style="background-color: #F8F7F2;">
+      <tr style="text-align: left; border-bottom: 2px solid #B7B89F;">
+        <th style="padding: 12px; color: #2F2F2F;">Student</th>
+        <th style="padding: 12px; color: #2F2F2F;">Submitted At</th>
+        <th style="padding: 12px; color: #2F2F2F;">Grade</th>
+        <th style="padding: 12px; color: #2F2F2F;">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @submissions.each do |s| %>
+        <tr style="border-bottom: 1px solid #E2E0D0;">
+          <td style="padding: 12px; color: #2F2F2F; font-weight: 500;">
+            <%= s.student.email %>
+          </td>
+          <td style="padding: 12px; color: #2F2F2F;">
+            <%= s.submitted_at&.strftime("%b %d, %Y %I:%M %p") || "—" %>
+          </td>
+          <td style="padding: 12px; color: <%= s.grade.present? ? '#6E7759' : '#A1A19B' %>;">
+            <%= s.grade.present? ? s.grade : "Not graded" %>
+          </td>
+          <td style="padding: 12px;">
+            <%= link_to "View",
+                teacher_course_assignment_submission_path(@course, @assignment, s),
+                style: '
+                  color:#6E7759;
+                  font-weight:600;
+                  margin-right:16px;
+                  text-decoration:none;
+                ',
+                onmouseover: "this.style.textDecoration='underline'",
+                onmouseout: "this.style.textDecoration='none'"
+            %>
+
+            <%= link_to "Grade",
+                edit_teacher_course_assignment_submission_path(@course, @assignment, s),
+                style: '
+                  color:#B7B89F;
+                  font-weight:600;
+                  text-decoration:none;
+                ',
+                onmouseover: "this.style.textDecoration='underline'",
+                onmouseout: "this.style.textDecoration='none'"
+            %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <!-- Back Button -->
+  <div style="margin-top: 32px;">
+    <%= link_to " Back to Assignment",
+        teacher_course_assignment_path(@course, @assignment),
+        style: '
+          color:#6E7759;
+          font-weight:700;
+          text-decoration:none;
+        ',
+        onmouseover: "this.style.textDecoration='underline'",
+        onmouseout: "this.style.textDecoration='none'"
+    %>
+  </div>
+
+</div>

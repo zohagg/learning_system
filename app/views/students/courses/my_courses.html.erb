@@ -1,0 +1,83 @@
+<div style="margin-bottom: 35px;">
+  <h1 style="
+    font-size: 28px;
+    font-weight: 800;
+    color: #2F2F2F;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #B7B89F;
+    display: inline-block;
+    padding-bottom: 4px;
+  ">
+    My Courses
+  </h1>
+</div>
+
+<!-- Approved Courses -->
+<% if @my_courses.any? %>
+  <ul style="list-style: none; padding: 0; margin-bottom: 35px;">
+    <% @my_courses.each do |course| %>
+      <li style="
+        background: #ffffff;
+        border: 1px solid #B7B89F;
+        border-radius: 14px;
+        padding: 14px 20px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: 0.3s;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      " 
+      onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.1)';"
+      onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 10px rgba(0,0,0,0.06)';"
+      >
+        <strong style="font-size: 17px;">
+          <%= link_to course.name, students_course_path(course),
+            style: 'color:#6E7759; text-decoration:none; font-weight:700;'
+          %>
+        </strong>
+        <span style="color: #4C4C4C; font-size: 14px; padding: 4px 10px; background: #E7E6D9; border-radius: 6px;">
+          Enrolled
+        </span>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p style="color: #6E7759;">You are not enrolled in any courses yet.</p>
+<% end %>
+
+<!-- Pending Courses -->
+<h2 style="
+  font-size: 22px;
+  font-weight: 700;
+  color: #6E7759;
+  margin-bottom: 14px;
+">
+  Pending Courses
+</h2>
+
+<% if @pending_courses.any? %>
+  <ul style="list-style: none; padding: 0;">
+    <% @pending_courses.each do |course| %>
+      <li style="
+        background: #FFF4D0;
+        border: 1px dashed #B7B89F;
+        border-radius: 14px;
+        padding: 14px 20px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      ">
+        <strong style="font-size: 17px; color: #6E7759;">
+          <%= course.name %>
+        </strong>
+        <span style="color:#856404; font-size:14px; font-weight:600;">
+          Waiting for approval
+        </span>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p style="color: #6E7759;">No pending courses.</p>
+<% end %>

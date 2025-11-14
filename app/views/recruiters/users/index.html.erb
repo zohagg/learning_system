@@ -1,0 +1,142 @@
+<div style="position: relative;">
+
+
+
+  <h1 style="
+    font-size: 26px;
+    font-weight: 800;
+    color: #2F2F2F;
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #B7B89F;
+    display: inline-block;
+    padding-bottom: 6px;
+    width: 100%;
+  ">
+    All Users
+  </h1>
+
+  <!-- 🌈 Role Distribution Bar -->
+  <div style="
+    position: absolute;
+    top: 90px;
+    right: 40px;
+    background: #F8F7F2;
+    border: 1px solid #DADBC7;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    padding: 20px 25px;
+    width: 260px;
+  ">
+    <h3 style="font-size: 18px; font-weight: 700; color: #2F2F2F; margin-bottom: 15px;">
+       User Role Distribution
+    </h3>
+
+    <% total = User.count.nonzero? || 1 %>
+    <% student_count = User.where(role: 'student').count %>
+    <% teacher_count = User.where(role: 'teacher').count %>
+    <% recruiter_count = User.where(role: 'recruiter').count %>
+
+    <p style="font-size:14px; color:#444;">Total Users: <strong><%= total %></strong></p>
+
+    <!-- Student Bar -->
+    <div style="margin-top:10px;">
+      <p style="margin:0; font-weight:600; font-size:13px; color:#6E7759;">Students (<%= student_count %>)</p>
+      <div style="background:#E5E6D8; height:10px; border-radius:6px; overflow:hidden;">
+        <div style="
+          width:<%= (student_count * 100.0 / total).round(1) %>%;
+          height:100%;
+          background:#6E7759;
+          transition:width 1s ease-in-out;
+        "></div>
+      </div>
+    </div>
+
+    <!-- Teacher Bar -->
+    <div style="margin-top:10px;">
+      <p style="margin:0; font-weight:600; font-size:13px; color:#3B6EC6;">Teachers (<%= teacher_count %>)</p>
+      <div style="background:#E5E6D8; height:10px; border-radius:6px; overflow:hidden;">
+        <div style="
+          width:<%= (teacher_count * 100.0 / total).round(1) %>%;
+          height:100%;
+          background:#3B6EC6;
+          transition:width 1s ease-in-out;
+        "></div>
+      </div>
+    </div>
+
+    <!-- Recruiter Bar -->
+    <div style="margin-top:10px;">
+      <p style="margin:0; font-weight:600; font-size:13px; color:#B03328;">Recruiters (<%= recruiter_count %>)</p>
+      <div style="background:#E5E6D8; height:10px; border-radius:6px; overflow:hidden;">
+        <div style="
+          width:<%= (recruiter_count * 100.0 / total).round(1) %>%;
+          height:100%;
+          background:#B03328;
+          transition:width 1s ease-in-out;
+        "></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add User Button -->
+  <div style="text-align: center; margin-bottom: 20px;">
+    <%= link_to "Add New User", new_recruiters_user_path, style: "
+      background-color: #6E7759;
+      color: white;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+    ", onmouseover: "this.style.backgroundColor='#555F45'", onmouseout: "this.style.backgroundColor='#6E7759'" %>
+  </div>
+
+  <!-- Users List -->
+  <div style="display: flex; flex-direction: column; gap: 15px; max-width: 800px; margin: 0 auto;">
+    <% @users.each do |user| %>
+      <div style="
+        border: 1px solid #DADBC7;
+        background: #F8F7F2;
+        border-radius: 12px;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      ">
+        <div>
+          <strong style="font-size: 16px; color: #2F2F2F;"><%= user.name %></strong><br>
+          <span style="font-size: 14px; color: #555;"><%= user.role %> - <%= user.email %></span>
+        </div>
+        <div style="display: flex; flex-direction: row; gap: 10px;">
+          <%= link_to "View", recruiters_user_path(user), style: "
+              color:#3B6EC6; 
+              font-weight:600; 
+              text-decoration:none;
+            ", onmouseover: "this.style.textDecoration='underline'", onmouseout: "this.style.textDecoration='none'" %>
+
+          <%= link_to "Edit", edit_recruiters_user_path(user), style: "
+              color:#6E7759; 
+              font-weight:600; 
+              text-decoration:none;
+            ", onmouseover: "this.style.textDecoration='underline'", onmouseout: "this.style.textDecoration='none'" %>
+
+          <%= button_to "Delete", recruiters_user_path(user),
+              method: :delete,
+              data: { confirm: "Are you sure you want to delete this user?" },
+              style: "
+                  background:none; 
+                  border:none; 
+                  color:#B03328; 
+                  font-weight:600; 
+                  text-decoration:none;
+                  cursor:pointer;
+                ",
+              onmouseover: "this.style.textDecoration='underline'", 
+              onmouseout: "this.style.textDecoration='none'" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,138 @@
+<div style="
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #3B4A2B, #6E7759, #A9B39B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+">
+
+  <!-- Login Card -->
+  <div style="
+    background: #FFFFFF;
+    border: 1px solid #B7B89F;
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    text-align: center;
+  ">
+
+    <h2 style="
+      font-size: 26px;
+      font-weight: 800;
+      color: #2F2F2F;
+      border-bottom: 3px solid #B7B89F;
+      display: inline-block;
+      padding-bottom: 5px;
+      margin-bottom: 25px;
+    ">
+      Log In
+    </h2>
+
+    <!-- Flash Messages -->
+    <% if flash[:alert].present? %>
+      <div style="
+        background-color: #FEE2E2;
+        color: #B91C1C;
+        border: 1px solid #FCA5A5;
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        font-weight: 600;
+      ">
+        <%= flash[:alert] %>
+      </div>
+
+    <% elsif flash[:notice].present? && flash[:notice] != 'Signed out successfully.' %>
+      <div style="
+        background-color: #DCFCE7;
+        color: #166534;
+        border: 1px solid #86EFAC;
+        border-radius: 8px;
+        padding: 10px 15px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        font-weight: 600;
+      ">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+
+      <!-- Email Field -->
+      <div style="margin-bottom: 18px; text-align: left;">
+        <%= f.label :email, style: 'font-weight:600; color:#2F2F2F; font-size:14px;' %><br>
+        <%= f.email_field :email,
+              autofocus: true,
+              autocomplete: 'email',
+              style: '
+                width:100%;
+                padding:10px;
+                border:1px solid #B7B89F;
+                border-radius:8px;
+                font-size:14px;
+                outline:none;
+                color:#2F2F2F;
+              ',
+              onfocus: "this.style.border='1px solid #6E7759';"
+        %>
+      </div>
+
+      <!-- Password Field -->
+      <div style="margin-bottom: 18px; text-align: left;">
+        <%= f.label :password, style: 'font-weight:600; color:#2F2F2F; font-size:14px;' %><br>
+        <%= f.password_field :password,
+              autocomplete: 'current-password',
+              style: '
+                width:100%;
+                padding:10px;
+                border:1px solid #B7B89F;
+                border-radius:8px;
+                font-size:14px;
+                outline:none;
+                color:#2F2F2F;
+              ',
+              onfocus: "this.style.border='1px solid #6E7759';"
+        %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <div style="text-align:left; margin-bottom: 20px;">
+          <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:#5A5A5A;">
+            <%= f.check_box :remember_me, style: 'accent-color:#6E7759;' %>
+            Remember me
+          </label>
+        </div>
+      <% end %>
+
+      <!-- Submit Button -->
+      <div>
+        <%= f.submit 'Log In',
+          style: '
+            background:#6E7759;
+            color:white;
+            font-weight:700;
+            border:none;
+            padding:10px 40px;
+            border-radius:8px;
+            cursor:pointer;
+            transition:0.3s;
+          ',
+          onmouseover: "this.style.background='#5E6650';",
+          onmouseout: "this.style.background='#6E7759';"
+        %>
+      </div>
+
+    <% end %>
+
+    <!-- Links -->
+    <div style="margin-top: 20px; font-size: 14px;">
+      <%= render 'devise/shared/links', locals: { style: 'color:#6E7759; font-weight:600; text-decoration:none;' } %>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,150 @@
+<div style="
+  max-width: 700px;
+  margin: 60px auto;
+  background: #FFFFFF;
+  border: 1px solid #B7B89F;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  padding: 40px 50px;
+">
+  <h2 style="
+    font-size: 26px;
+    font-weight: 800;
+    color: #2F2F2F;
+    border-bottom: 3px solid #B7B89F;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 25px;
+  ">
+    Create New Assignment
+  </h2>
+
+  <%= form_with(model: [:teacher, @course, @assignment], local: true, html: { multipart: true }) do |form| %>
+
+    <!-- Assignment Title -->
+    <div style="margin-bottom: 20px;">
+      <%= form.label :title,
+        "Assignment Title",
+        style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;'
+      %>
+      <%= form.text_field :title,
+        placeholder: "Enter assignment title",
+        style: '
+          width:100%;
+          padding:10px 14px;
+          border:1px solid #B7B89F;
+          border-radius:8px;
+          background:#F8F7F2;
+          font-size:15px;
+          color:#2F2F2F;
+          outline:none;
+          transition:0.3s;
+        ',
+        onfocus: "this.style.borderColor='#6E7759'",
+        onblur: "this.style.borderColor='#B7B89F'"
+      %>
+    </div>
+
+    <!-- Description -->
+    <div style="margin-bottom: 20px;">
+      <%= form.label :description,
+        "Description",
+        style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;'
+      %>
+      <%= form.text_area :description,
+        rows: 4,
+        placeholder: "Write a short description...",
+        style: '
+          width:100%;
+          padding:10px 14px;
+          border:1px solid #B7B89F;
+          border-radius:8px;
+          background:#F8F7F2;
+          font-size:15px;
+          color:#2F2F2F;
+          resize:none;
+          outline:none;
+          transition:0.3s;
+        ',
+        onfocus: "this.style.borderColor='#6E7759'",
+        onblur: "this.style.borderColor='#B7B89F'"
+      %>
+    </div>
+
+    <!-- Due Date -->
+    <div style="margin-bottom: 20px;">
+      <%= form.label :due_date,
+        "Submission Deadline",
+        style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;'
+      %>
+      <div style="
+        border:1px solid #B7B89F;
+        border-radius:8px;
+        background:#F8F7F2;
+        padding:10px 14px;
+        transition:0.3s;
+      "
+        onfocusin="this.style.borderColor='#6E7759'"
+        onfocusout="this.style.borderColor='#B7B89F'"
+      >
+        <%= form.datetime_select :due_date, {}, class: "w-full bg-transparent focus:outline-none" %>
+      </div>
+    </div>
+
+    <!-- File Upload -->
+    <div style="margin-bottom: 25px;">
+      <%= form.label :files,
+        "Upload Files",
+        style: 'display:block; font-weight:700; color:#2F2F2F; margin-bottom:6px;'
+      %>
+      <%= form.file_field :files,
+        multiple: true,
+        style: '
+          width:100%;
+          padding:10px 14px;
+          border:1px solid #B7B89F;
+          border-radius:8px;
+          background:#F8F7F2;
+          font-size:15px;
+          color:#2F2F2F;
+          cursor:pointer;
+          outline:none;
+          transition:0.3s;
+        ',
+        onfocus: "this.style.borderColor='#6E7759'",
+        onblur: "this.style.borderColor='#B7B89F'"
+      %>
+      <p style="font-size:13px; color:#6E7759; margin-top:5px;">You can upload multiple files.</p>
+    </div>
+
+    <!-- Buttons -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:30px;">
+      <%= link_to 'Cancel',
+        teacher_course_assignments_path(@course),
+        style: '
+          color:#6E7759;
+          font-weight:700;
+          text-decoration:none;
+          transition:0.2s;
+        ',
+        onmouseover: "this.style.textDecoration='underline'",
+        onmouseout: "this.style.textDecoration='none'"
+      %>
+
+      <%= form.submit "Create Assignment",
+        style: "
+          background:#6E7759;
+          color:white;
+          padding:10px 30px;
+          border-radius:8px;
+          font-weight:700;
+          border:none;
+          cursor:pointer;
+          transition:0.3s;
+        ",
+        onmouseover: "this.style.background='#5E6650'",
+        onmouseout: "this.style.background='#6E7759'"
+      %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,59 @@
+<% existing_enrollment = Enrollment.find_by(student: current_user, course: course) %>
+
+<% if existing_enrollment %>
+  <% if existing_enrollment.pending? %>
+    <span style="
+      background-color: #FACC15; /* yellow-400 */
+      color: #4B4B4B;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: inline-block;
+    ">
+      Pending Approval
+    </span>
+  <% elsif existing_enrollment.approved? %>
+    <span style="
+      background-color: #16A34A; /* green-600 */
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: inline-block;
+    ">
+      Enrolled
+    </span>
+  <% else %>
+    <span style="
+      background-color: #DC2626; /* red-600 */
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: inline-block;
+    ">
+      Rejected
+    </span>
+  <% end %>
+<% else %>
+  <%= button_to "Register",
+      students_register_course_path(course),
+      method: :post,
+      style: "
+        background-color: #2563EB; /* blue-600 */
+        color: white;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+      ",
+      onmouseover: "this.style.backgroundColor='#1D4ED8'",
+      onmouseout: "this.style.backgroundColor='#2563EB'"
+  %>
+<% end %>

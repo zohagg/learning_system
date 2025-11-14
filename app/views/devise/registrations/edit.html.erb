@@ -1,0 +1,115 @@
+<div style="
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+">
+
+ <div style="
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 26px 30px;
+  border: 1px solid #B7B89F;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.08);
+  transform: translateY(-60px); /* Moves card up */
+">
+
+
+    <h2 style="
+      font-size: 22px;
+      font-weight: 700;
+      color: #777C6D;
+      text-align: center;
+      margin-bottom: 22px;
+      letter-spacing: 0.5px;
+    ">
+      Edit Profile
+    </h2>
+
+    <%= form_for(resource, as: resource_name, url: student_profile_path, html: { method: :put, multipart: true }) do |f| %>
+
+      <!-- Profile Photo -->
+      <div style="margin-bottom: 18px;">
+        <%= f.label :avatar, "Profile Photo", style: 'font-weight:600; color:#555; font-size:14px;' %>
+        <%= f.file_field :avatar, style: '
+          margin-top: 6px;
+          width: 100%;
+          padding: 7px;
+          border: 1px solid #B7B89F;
+          border-radius: 6px;
+          font-size: 14px;
+        ' %>
+
+        <div style="margin-top: 12px; display:flex; justify-content:center;">
+          <% if resource.avatar.attached? %>
+            <%= image_tag resource.avatar.variant(resize_to_limit: [110,110]).processed,
+              style: 'border-radius:50%; width:110px; height:110px; object-fit:cover; border:3px solid #777C6D;' %>
+          <% else %>
+            <div style="
+              width:110px;
+              height:110px;
+              border-radius:50%;
+              background:#eee;
+              display:flex;
+              justify-content:center;
+              align-items:center;
+              color:#777C6D;
+              font-size:12px;
+            ">
+              No Photo
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Password Fields -->
+      <% [:password, :password_confirmation, :current_password].each do |field| %>
+        <div style="margin-bottom: 16px;">
+          <%= f.label field, style: 'font-weight:600; color:#555; font-size:14px;' %>
+          <%= f.password_field field, autocomplete: (field == :current_password ? "current-password" : "new-password"), placeholder: (field == :current_password ? "Enter current password" : ""), style: '
+            width:100%;
+            padding:8px;
+            margin-top:4px;
+            border-radius:6px;
+            border:1px solid #B7B89F;
+            font-size:14px;
+            color:#333;
+          ' %>
+        </div>
+      <% end %>
+
+      <!-- Submit -->
+      <div style="text-align:center; margin-top:20px;">
+        <%= f.submit "Update", style: '
+          background:#777C6D;
+          color:#ffffff;
+          border:none;
+          padding:10px 24px;
+          border-radius:8px;
+          font-weight:600;
+          cursor:pointer;
+          font-size:14px;
+          letter-spacing:0.5px;
+          transition:0.2s;
+        ',
+        onmouseover: "this.style.background='#5f6457'",
+        onmouseout: "this.style.background='#777C6D'" %>
+      </div>
+
+    <% end %>
+
+    <div style="text-align:center; margin-top:14px;">
+      <%= link_to "Back", students_dashboard_path, style: '
+        color:#777C6D;
+        font-weight:600;
+        font-size:14px;
+        text-decoration:none;
+      ' %>
+    </div>
+
+  </div>
+
+</div>

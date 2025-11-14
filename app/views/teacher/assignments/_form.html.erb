@@ -1,0 +1,8 @@
+<%= form_with(model: [@course, @assignment, @submission], local: true, html: { multipart: true }) do |f| %>
+  <div class="mb-4">
+    <%= f.label :file, "Upload your file" %>
+    <%= f.file_field :file, class: "border p-2 rounded w-full" %>
+  </div>
+
+  <%= f.submit "Submit Assignment", class: "bg-blue-600 text-white px-4 py-2 rounded" %>
+<% end %>

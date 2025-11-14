@@ -1,0 +1,82 @@
+<h1 style="
+  font-size: 26px;
+  font-weight: 800;
+  color: #2F2F2F;
+  margin-bottom: 30px;
+  border-bottom: 3px solid #B7B89F;
+  display: inline-block;
+  padding-bottom: 6px;
+  text-align: center;
+  width: 100%;
+">
+  Recruiter Panel
+</h1>
+
+<% if @courses.any? %>
+  <% @courses.each do |course| %>
+    <div style="display: flex; justify-content: center; margin-bottom: 30px;">
+      <div style="
+        max-width: 900px;
+        width: 100%;
+        background: #FFFFFF;
+        border: 1px solid #B7B89F;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        padding: 25px 30px;
+      ">
+        <!-- Course Name -->
+        <h2 style="font-size: 22px; font-weight: 700; color: #2F2F2F; margin-bottom: 10px;">
+          <%= course.name %>
+        </h2>
+
+        <!-- Course Creator -->
+        <p style="margin-bottom: 6px; font-size: 15px; color:#444;">
+          <strong>Created by:</strong>
+          <%= course.teacher.present? ? course.teacher.name : "Unknown" %>
+        </p>
+
+        <!-- Number of Students -->
+        <p style="margin-bottom: 6px; font-size: 15px; color:#444;">
+          <strong>Number of Students:</strong>
+          <%= course.enrollments.count %>
+        </p>
+
+        <!-- Optional: Course Description -->
+        <% if course.description.present? %>
+          <p style="color:#555; margin-top:10px; font-size:14px; line-height:1.5;">
+            <%= truncate(course.description, length: 150) %>
+          </p>
+        <% end %>
+
+        <!-- View Course Button -->
+        <div style="margin-top:15px;">
+         <%= link_to "View Course Details", recruiters_course_path(course),
+
+              style: "
+                background-color:#6E7759;
+                color:white;
+                font-weight:600;
+                padding:10px 18px;
+                border-radius:8px;
+                text-decoration:none;
+                transition: background-color 0.3s ease;
+              ",
+              onmouseover: "this.style.backgroundColor='#586046'",
+              onmouseout: "this.style.backgroundColor='#6E7759'"
+          %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <p style="text-align:center; color:#6E7759; font-weight:600;">No courses available.</p>
+
+<% end %>
+
+
+
+
+
+
+
+

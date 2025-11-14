@@ -1,0 +1,43 @@
+<div style="
+  max-width: 700px;
+  margin: 40px auto;
+  background: #FFFFFF;
+  border: 1px solid #DAD8C6;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 32px;
+  text-align: center;
+">
+  <h1 style="
+    font-size: 28px;
+    font-weight: 800;
+    color: #B33939;
+    border-bottom: 3px solid #B7B89F;
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+  ">
+    Enrollment Rejected
+  </h1>
+
+  <p style="color: #444; font-size: 16px; margin-bottom: 25px;">
+    The student's enrollment request has been successfully rejected.
+  </p>
+
+  <div>
+    <%= link_to "← Back to Pending Enrollments",
+        teacher_enrollments_path,
+        style: "
+          background: #6E7759;
+          color: white;
+          padding: 10px 20px;
+          border-radius: 8px;
+          font-weight: 700;
+          text-decoration: none;
+          transition: 0.3s;
+        ",
+        onmouseover: "this.style.background='#5E6650'",
+        onmouseout: "this.style.background='#6E7759'"
+    %>
+  </div>
+</div>

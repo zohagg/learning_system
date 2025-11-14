@@ -1,0 +1,15 @@
+<h1 class="text-2xl font-bold mb-4">Grade Submission</h1>
+
+<p><strong>Student:</strong> <%= @submission.student.email %></p>
+<p><strong>Submitted At:</strong> <%= @submission.submitted_at.strftime("%b %d, %Y %I:%M %p") %></p>
+
+<%= form_with(model: @submission,
+              url: teacher_course_assignment_submission_path(@course, @assignment, @submission),
+              local: true) do |f| %>
+  <div class="mb-4">
+    <%= f.label :grade, "Grade" %>
+    <%= f.number_field :grade, step: 0.1, class: "border p-2 rounded w-full" %>
+  </div>
+  <%= f.submit "Save", class: "text-2xl font-bold mb-4" %>
+<% end %>
+

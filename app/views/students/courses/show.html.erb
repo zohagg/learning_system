@@ -1,0 +1,195 @@
+<h1 style="
+  font-size: 32px;
+  font-weight: 800;
+  color: #2F2F2F;
+  border-bottom: 3px solid #B7B89F;
+  display: inline-block;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+">
+  <%= @course.name %>
+</h1>
+
+<p style="color: #5A5A5A; margin-bottom: 25px;">
+  <%= @course.description %>
+</p>
+
+<!-- Assignments Section -->
+<h2 style="
+  font-size: 24px;
+  font-weight: 700;
+  color: #043915;
+  margin-bottom: 12px;
+">
+  Assignments
+</h2>
+
+<% if @assignments.any? %>
+  <ul style="list-style: none; padding: 0; display: grid; gap: 20px;">
+    <% @assignments.each do |assignment| %>
+      <li style="
+        background: #FFFFFF;
+        border: 1px solid #B7B89F;
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: 0.3s;
+      "
+      onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 6px 18px rgba(0,0,0,0.12)'"
+      onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'"
+      >
+        <strong style="font-size: 18px; color:#2F2F2F;">
+          <%= assignment.title %>
+        </strong>
+        <p style="color:#444; margin-top: 4px;"><%= assignment.description %></p>
+
+        <% if assignment.files.attached? %>
+          <p style="margin-top: 10px; font-weight:600; color:#6E7759;">Attached Files:</p>
+          <ul style="margin-left: 20px; color:#2F2F2F;">
+          <% assignment.files.each do |file| %>
+  <li style="margin-top: 4px;">
+    <%= file.filename.to_s %>
+    &nbsp;|&nbsp;
+    <%= link_to "View", rails_blob_path(file, disposition: "inline"), target: "_blank", style: "color:#043915; font-weight:600; text-decoration:none;" %>
+    &nbsp;|&nbsp;
+    <%= link_to "Download", rails_blob_path(file, disposition: "attachment"), style: "color:#043915; font-weight:600; text-decoration:none;" %>
+  </li>
+<% end %>
+
+          </ul>
+        <% end %>
+
+        <!-- Due Date -->
+        <p style="margin-top: 10px; font-size: 14px; color:#444;">
+          <% if assignment.due_date.present? %>
+            Due: <%= assignment.due_date.strftime("%b %d, %Y %I:%M %p") %>
+            <% if assignment.open_for_submission? %>
+              <span style="color:#3A6F34;">• Open</span>
+            <% else %>
+              <span style="color:#B33939;">• Closed</span>
+            <% end %>
+          <% else %>
+            No due date
+          <% end %>
+        </p>
+
+       <% submission = assignment.submissions.where(student: current_user).order(submitted_at: :desc).first %>
+
+<% if submission %>
+  <p style="margin-top: 10px; font-size:14px; color:#333;">
+    Submitted on <%= submission.submitted_at.strftime("%b %d, %Y %I:%M %p") %>
+    <% if submission.graded? %>
+      — Grade: <%= submission.grade %>
+    <% else %>
+      — Not graded yet
+    <% end %>
+  </p>
+
+  <% if submission.files.attached? %>
+    <p style="margin-top: 8px; font-weight:600; color:#6E7759;">Your Uploaded Files:</p>
+    <ul style="margin-left: 20px; color:#2F2F2F;">
+      <% submission.files.each do |file| %>
+        <li style="margin-top: 6px;">
+          <%= file.filename.to_s %>
+          &nbsp;|&nbsp;
+          <%= link_to "View", rails_blob_path(file, disposition: "inline"), target: "_blank", style: "color:#043915; font-weight:600; text-decoration:none;" %>
+          &nbsp;|&nbsp;
+          <%= link_to "Download", rails_blob_path(file, disposition: "attachment"), style: "color:#043915; font-weight:600; text-decoration:none;" %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>
+
+
+        <!-- Submit Assignment (if allowed) -->
+        <% if assignment.open_for_submission? && !assignment.submissions.exists?(student: current_user) %>
+          <%= form_with(model: [assignment, assignment.submissions.build],
+                        url: students_course_assignment_submissions_path(@course, assignment),
+                        local: true,
+                        html: { multipart: true, style: "margin-top: 15px;" }) do |f| %>
+
+            <div style="margin-bottom: 10px;">
+              <%= f.label :files, "Upload Assignment", style: "font-size:14px; font-weight:600;" %><br>
+              <%= f.file_field :files, multiple: true, style: "margin-top:6px; border:1px solid #B7B89F; padding:8px; width:100%; border-radius:8px;" %>
+            </div>
+
+            <%= f.submit "Submit",
+              style: "
+                background:#6E7759;
+                color:white;
+                padding:8px 20px;
+                border-radius:8px;
+                font-weight:700;
+                border:none;
+                cursor:pointer;
+                transition:.3s;
+              ",
+              onmouseover: "this.style.background='#5E6650'",
+              onmouseout: "this.style.background='#6E7759'"
+            %>
+          <% end %>
+
+        <% elsif assignment.submissions.exists?(student: current_user) %>
+          <p style="margin-top:10px; font-size:14px; color:#043915; font-weight:600;">
+            You have already submitted.
+          </p>
+        <% end %>
+
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p style="color:#6E7759;">No assignments available.</p>
+<% end %>
+
+<!-- Notes Section -->
+<h2 style="
+  font-size: 24px;
+  font-weight: 700;
+  color: #043915;
+  margin: 25px 0 12px;
+">
+  Notes
+</h2>
+
+<% if @notes.any? %>
+  <ul style="list-style:none; padding:0; gap:18px; display:grid;">
+    <% @notes.each do |note| %>
+      <li style="
+        background:#F8F7F2;
+        border:1px solid #DAD8C6;
+        padding:16px;
+        border-radius:10px;
+      ">
+        <strong style="font-size:18px; color:#2F2F2F;"><%= note.title %></strong>
+        <p style="color:#444; margin-top:6px;"><%= note.content %></p>
+
+        <% if note.attachments.attached? %>
+          <p style="margin-top:10px; font-weight:600; color:#6E7759;">Files:</p>
+          <ul style="margin-left:20px;">
+            <% note.attachments.each do |file| %>
+              <li style="margin-top:4px;">
+                <%= link_to "View", rails_blob_path(file, disposition: "inline"),
+                    target: "_blank",
+                    style: "color:#376B37; margin-right:10px; font-weight:600;"
+                %>
+                <%= link_to "Download", rails_blob_path(file, disposition: "attachment"),
+                    style: "color:#6E7759; font-weight:600;"
+                %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p style="color:#6E7759;">No notes uploaded yet.</p>
+<% end %>
+
+<div style="margin-top: 30px;">
+  <%= link_to " Back to My Courses", my_courses_students_courses_path,
+      style: "color:#6E7759; font-weight:700; text-decoration:none;"
+  %>
+</div>

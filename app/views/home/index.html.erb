@@ -1,0 +1,21 @@
+<% if user_signed_in? %>
+  <div class="flex items-center space-x-6">
+    <div>
+      <% if current_user.avatar.attached? %>
+        <%= image_tag current_user.avatar.variant(resize_to_limit: [150, 150]), class: "rounded-full" %>
+      <% else %>
+        <div class="w-36 h-36 bg-gray-200 rounded-full flex items-center justify-center">
+          <span class="text-gray-500">No Photo</span>
+        </div>
+      <% end %>
+    </div>
+
+    <div>
+      <p><strong>Name:</strong> <%= current_user.name %></p>
+      <p><strong>Email:</strong> <%= current_user.email %></p>
+    </div>
+  </div>
+<% else %>
+  <h2 class="text-xl font-bold mt-4">Welcome to Assessment System</h2>
+  <p>Please <%= link_to "Login", new_user_session_path %> to view your dashboard.</p>
+<% end %>

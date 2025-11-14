@@ -1,0 +1,84 @@
+<h1 style="
+  font-size: 32px;
+  font-weight: 800;
+  color: #2F2F2F;
+  border-bottom: 3px solid #B7B89F;
+  display: inline-block;
+  padding-bottom: 6px;
+  margin-bottom: 20px;
+">
+  Pending Enrollments
+</h1>
+
+<% if @pending_enrollments.any? %>
+  <table style="
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  ">
+    <thead style="background-color: #F8F7F2;">
+      <tr style="text-align: left; color: #444;">
+        <th style="padding: 12px 16px; font-weight: 700;">Student</th>
+         <th style="padding: 12px 16px; font-weight: 700;">Email</th>
+        <th style="padding: 12px 16px; font-weight: 700;">Course</th>
+        <th style="padding: 12px 16px; font-weight: 700;">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @pending_enrollments.each do |enrollment| %>
+        <tr style="border-top: 1px solid #E2E2E2;">
+          <td style="padding: 12px 16px; color: #2F2F2F;"><%= enrollment.student.name %></td>
+          <td style="padding: 12px 16px; color: #5A5A5A;"><%= enrollment.student.email %></td>
+          <td style="padding: 12px 16px; color: #5A5A5A;"><%= enrollment.course.name %></td>
+          <td style="padding: 12px 16px;">
+            <div style="display: flex; gap: 10px;">
+              <%= button_to "Approve",
+                  approve_teacher_enrollment_path(enrollment),
+                  method: :patch,
+                  style: "
+                    background-color: #6E7759;
+                    color: white;
+                    font-weight: 600;
+                    padding: 6px 14px;
+                    border: none;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    transition: 0.3s;
+                  ",
+                  onmouseover: "this.style.backgroundColor='#5E6650'",
+                  onmouseout: "this.style.backgroundColor='#6E7759'"
+              %>
+
+              <%= button_to "Reject",
+                  reject_teacher_enrollment_path(enrollment),
+                  method: :delete,
+                  style: "
+                    background-color: #B33939;
+                    color: white;
+                    font-weight: 600;
+                    padding: 6px 14px;
+                    border: none;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    transition: 0.3s;
+                  ",
+                  onmouseover: "this.style.backgroundColor='#992E2E'",
+                  onmouseout: "this.style.backgroundColor='#B33939'"
+              %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p style="color:#6E7759; font-weight:600; margin-top:15px;">
+    No pending enrollments at the moment.
+  </p>
+<% end %>
+
+

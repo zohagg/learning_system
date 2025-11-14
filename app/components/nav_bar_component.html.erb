@@ -1,0 +1,41 @@
+<nav style="background-color: #6E7759;" class="text-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo / Title -->
+      <div class="flex items-center">
+        <a href="<%= root_path %>" class="text-xl font-bold hover:text-gray-200 transition-colors">
+          Assessment System
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex space-x-4">
+        <% if helpers.user_signed_in? %>
+
+          <% if helpers.current_user.student? %>
+            <a href="<%= students_dashboard_path %>" class="px-3 py-2 rounded hover:bg-[#5E6650] transition-colors">Dashboard</a>
+            <%= link_to "Available Courses", students_courses_path, class: "px-3 py-2 rounded hover:bg-[#5E6650] transition-colors" %>
+            <%= link_to "My Courses", my_courses_students_courses_path, class: "px-3 py-2 rounded hover:bg-[#5E6650] transition-colors" %>
+            <%= link_to "My Activity", students_assignments_path, class: "px-3 py-2 rounded hover:bg-[#5E6650] transition-colors" %>
+
+          <% elsif helpers.current_user.teacher? %>
+            <a href="<%= teacher_courses_path %>" class="px-3 py-2 rounded hover:bg-[#5E6650] transition-colors">My Courses</a>
+            <a href="<%= teacher_pending_enrollments_path %>" class="px-3 py-2 rounded hover:bg-[#5E6650] transition-colors">Pending Enrollments</a>
+
+          <% elsif helpers.current_user.recruiter? %>
+            <a href="<%= recruiters_dashboard_path %>" class="px-3 py-2 rounded hover:bg-[#5E6650] transition-colors">Dashboard</a>
+            <%= link_to "Manage Users", recruiters_users_path, class: "px-3 py-2 rounded hover:bg-[#5E6650] transition-colors" %>
+          <% end %>
+
+          <%= button_to "Logout",
+              destroy_user_session_path,
+              method: :delete,
+              class: "px-3 py-2 rounded bg-[#5E6650] hover:bg-[#4E5844] transition-colors text-white" %>
+
+        <% else %>
+         
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>

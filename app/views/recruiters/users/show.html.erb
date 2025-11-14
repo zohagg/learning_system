@@ -1,0 +1,54 @@
+<h1 style="
+  font-size: 26px;
+  font-weight: 800;
+  color: #2F2F2F;
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 3px solid #B7B89F;
+  display: inline-block;
+  padding-bottom: 6px;
+  width: 100%;
+">
+  User Details
+</h1>
+
+<div style="
+  max-width: 600px; 
+  margin: 0 auto; 
+  background: #F8F7F2; 
+  border: 1px solid #DADBC7; 
+  border-radius: 12px; 
+  padding: 25px 30px; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  font-size: 16px;
+  color: #2F2F2F;
+">
+  <p><strong>Name:</strong> <%= @user.name %></p>
+  <p><strong>Email:</strong> <%= @user.email %></p>
+  <p><strong>Role:</strong> <%= @user.role %></p>
+  <p><strong>Roll no:</strong> <%= @user.roll_no %></p>
+  <p><strong>Date of Admission :</strong> <%= @user.date_of_admission %></p>
+  <p><strong>Department:</strong> <%= @user.department %></p>
+
+  <div style="margin-top: 20px; display: flex; gap: 15px;">
+    <%= link_to "Edit", edit_recruiters_user_path(@user), style: "
+      background-color: #6E7759;
+      color: white;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+    ", onmouseover: "this.style.backgroundColor='#555F45'", onmouseout: "this.style.backgroundColor='#6E7759'" %>
+
+    <%= link_to "Back to Users", recruiters_users_path, style: "
+      background-color: #043915;
+      color: white;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+    ", onmouseover: "this.style.backgroundColor='#2F5755'", onmouseout: "this.style.backgroundColor='#2F5755'" %>
+  </div>
+</div>

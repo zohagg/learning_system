@@ -1,0 +1,90 @@
+<h1 style="
+  font-size: 32px;
+  font-weight: 800;
+  color: #2F2F2F;
+  border-bottom: 3px solid #B7B89F;
+  display: inline-block;
+  padding-bottom: 5px;
+  margin-bottom: 25px;
+">
+  My Assignments
+</h1>
+
+<% if @assignments.any? %>
+  <ul style="list-style: none; padding: 0; display: grid; gap: 20px;">
+    <% @assignments.each do |assignment| %>
+      <% submission = @submissions.find { |s| s.assignment_id == assignment.id } %>
+
+      <li style="
+        background: #FFFFFF;
+        border: 1px solid #B7B89F;
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: 0.3s;
+      "
+      onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 6px 18px rgba(0,0,0,0.12)'"
+      onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'"
+      >
+        <!-- Assignment Title -->
+        <strong style="font-size: 18px; color:#2F2F2F;">
+          <%= assignment.title %>
+        </strong>
+
+        <!-- Course Info -->
+        <p style="margin-top: 5px; color:#5A5A5A; font-size:14px;">
+          Course: <strong><%= assignment.course.name %></strong>
+        </p>
+
+        <!-- Due Date -->
+        <p style="margin-top: 8px; color:#444; font-size:14px;">
+          Due: <%= assignment.due_date.strftime("%b %d, %Y") %>
+          <% if assignment.due_date >= Time.current %>
+            <span style="color:#3A6F34;">• Open</span>
+          <% else %>
+            <span style="color:#B33939;">• Closed</span>
+          <% end %>
+        </p>
+
+        <!-- Submission Status -->
+        <% if submission %>
+          <p style="margin-top: 10px; font-size:14px; color:#333;">
+            Submitted on <%= submission.created_at.strftime("%b %d, %Y %I:%M %p") %>
+          </p>
+<%= link_to "View Submission",
+    students_course_assignment_submission_path(assignment.course, assignment, submission),
+    style: "color:#3A6F34; font-weight:700; text-decoration:none; font-size:14px;"
+%>
+
+
+        <% elsif assignment.due_date >= Time.current %>
+          <%= link_to "Submit Assignment",
+              students_course_path(assignment.course),
+              style: "
+                color:#6E7759;
+                font-weight:700;
+                text-decoration:none;
+                display:inline-block;
+                margin-top:10px;
+                padding:8px 16px;
+                border-radius:8px;
+                border:1px solid #6E7759;
+                transition:.3s;
+              ",
+              onmouseover: "this.style.background='#6E7759'; this.style.color='white';",
+              onmouseout: "this.style.background='transparent'; this.style.color='#6E7759';"
+          %>
+
+        <% else %>
+          <span style="color:#B33939; font-weight:600; font-size:14px; margin-top:10px; display:block;">
+            Past Due
+          </span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p style="color:#6E7759; font-size:16px; margin-top:15px;">No assignments found.</p>
+<% end %>
+
+

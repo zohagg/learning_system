@@ -1,0 +1,82 @@
+<div style="
+  max-width: 800px;
+  margin: 40px auto;
+  background: #FFFFFF;
+  border: 1px solid #DAD8C6;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 36px;
+">
+
+  <!-- Header -->
+  <h1 style="
+    font-size: 26px;
+    font-weight: 800;
+    color: #2F2F2F;
+    border-bottom: 3px solid #B7B89F;
+    display: inline-block;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+  ">
+    <%= @assignment.title %> — Submission
+  </h1>
+
+  <!-- Student Info -->
+  <div style="margin-bottom: 16px;">
+    <p style="font-size: 16px; color: #2F2F2F; margin: 6px 0;">
+      <strong>Student:</strong> <%= @submission.student.email %>
+    </p>
+    <p style="font-size: 16px; color: #2F2F2F; margin: 6px 0;">
+      <strong>Submitted At:</strong>
+      <%= @submission.submitted_at.present? ? @submission.submitted_at.strftime("%b %d, %Y %I:%M %p") : "—" %>
+    </p>
+  </div>
+
+  <!-- Files Section -->
+  <% if @submission.files.attached? %>
+    <h3 style="font-size: 18px; font-weight: 700; color: #2F2F2F; margin-top: 20px;">Attached Files:</h3>
+    <ul style="margin-top: 10px; list-style: disc; padding-left: 20px;">
+      <% @submission.files.each do |f| %>
+        <li style="margin-bottom: 6px;">
+          <%= link_to f.filename.to_s,
+              rails_blob_path(f, disposition: "attachment"),
+              style: "
+                color:#6E7759;
+                font-weight:600;
+                text-decoration:none;
+              ",
+              onmouseover: "this.style.textDecoration='underline'",
+              onmouseout: "this.style.textDecoration='none'"
+          %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p style="margin-top: 20px; color: #A1A19B;">No files attached.</p>
+  <% end %>
+
+  <!-- Grade Section -->
+  <div style="margin-top: 24px;">
+    <p style="font-size: 16px; color: #2F2F2F;">
+      <strong>Grade:</strong>
+      <span style="color: <%= @submission.grade.present? ? '#6E7759' : '#A1A19B' %>;">
+        <%= @submission.grade || "Not graded" %>
+      </span>
+    </p>
+  </div>
+
+  <!-- Back Button -->
+  <div style="margin-top: 32px;">
+    <%= link_to "Back to Submissions",
+        teacher_course_assignment_submissions_path(@course, @assignment),
+        style: '
+          color:#6E7759;
+          font-weight:700;
+          text-decoration:none;
+        ',
+        onmouseover: "this.style.textDecoration=\'underline\'",
+        onmouseout: "this.style.textDecoration=\'none\'"
+    %>
+  </div>
+
+</div>

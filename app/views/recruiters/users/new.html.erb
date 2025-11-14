@@ -1,0 +1,91 @@
+<h1 style="font-size:26px; font-weight:800; text-align:center; margin-bottom:30px;">New User</h1>
+
+<div style="
+  max-width:600px;
+  margin:0 auto;
+  background:#FFF;
+  border:1px solid #B7B89F;
+  border-radius:16px;
+  padding:30px 40px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.08);
+">
+  <%= form_with model: [:recruiters, @user], local: true do |f| %>
+
+    <div style="margin-bottom:18px;">
+      <%= f.label :name, style:"display:block; font-weight:600; margin-bottom:6px;" %>
+      <%= f.text_field :name, style:"width:100%; padding:10px; border:1px solid #DADBC7; border-radius:10px;" %>
+    </div>
+
+    <div style="margin-bottom:18px;">
+      <%= f.label :email, style:"display:block; font-weight:600; margin-bottom:6px;" %>
+      <%= f.email_field :email, style:"width:100%; padding:10px; border:1px solid #DADBC7; border-radius:10px;" %>
+    </div>
+
+    <div style="margin-bottom:18px;">
+      <%= f.label :role, style:"display:block; font-weight:600; margin-bottom:6px;" %>
+      <%= f.select :role, options_for_select([["Student", "student"], ["Teacher", "teacher"]]), {}, 
+            style:"width:100%; padding:10px; border:1px solid #DADBC7; border-radius:10px;", 
+            id: "role_select" %>
+    </div>
+
+    <!-- Student Roll Number -->
+    <div id="roll_no_field" style="margin-bottom:18px;">
+      <%= f.label :roll_no, "Roll Number", style:"display:block; font-weight:600; margin-bottom:6px;" %>
+      <%= f.text_field :roll_no, style:"width:100%; padding:10px; border:1px solid #DADBC7; border-radius:10px;" %>
+    </div>
+
+    <!-- Teacher ID -->
+    <div id="teacher_id_field" style="margin-bottom:18px; display:none;">
+      <%= f.label :teacher_id, "Teacher ID", style:"display:block; font-weight:600; margin-bottom:6px;" %>
+      <%= f.text_field :teacher_id, style:"width:100%; padding:10px; border:1px solid #DADBC7; border-radius:10px;" %>
+    </div>
+
+    <!-- Date of Admission / Hire Date -->
+    <div id="admission_field" style="margin-bottom:18px;">
+      <%= f.label :date_of_admission, "Date of Admission", style:"display:block; font-weight:600; margin-bottom:6px;" %>
+      <%= f.date_select :date_of_admission, {}, style:"width:100%;" %>
+    </div>
+
+    <div style="margin-bottom:18px;">
+      <%= f.label :department, style:"display:block; font-weight:600; margin-bottom:6px;" %>
+      <%= f.text_field :department, style:"width:100%; padding:10px; border:1px solid #DADBC7; border-radius:10px;" %>
+    </div>
+
+    <div style="margin-bottom:18px;">
+      <%= f.label :password, style:"display:block; font-weight:600; margin-bottom:6px;" %>
+      <%= f.password_field :password, style:"width:100%; padding:10px; border:1px solid #DADBC7; border-radius:10px;" %>
+    </div>
+
+    <div style="margin-bottom:18px;">
+      <%= f.label :password_confirmation, style:"display:block; font-weight:600; margin-bottom:6px;" %>
+      <%= f.password_field :password_confirmation, style:"width:100%; padding:10px; border:1px solid #DADBC7; border-radius:10px;" %>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+      <%= f.submit "Create User", style:"background-color:#6E7759; color:white; font-weight:600; padding:10px 25px; border-radius:10px; border:none; cursor:pointer;" %>
+    </div>
+
+  <% end %>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const roleSelect = document.getElementById("role_select");
+  const rollNoField = document.getElementById("roll_no_field");
+  const teacherIdField = document.getElementById("teacher_id_field");
+  const admissionField = document.getElementById("admission_field");
+  const admissionLabel = admissionField.querySelector("label");
+
+  roleSelect.addEventListener("change", function() {
+    if (this.value === "teacher") {
+      rollNoField.style.display = "none";
+      teacherIdField.style.display = "block";
+      admissionLabel.innerText = "Hire Date";
+    } else {
+      rollNoField.style.display = "block";
+      teacherIdField.style.display = "none";
+      admissionLabel.innerText = "Date of Admission";
+    }
+  });
+});
+</script>

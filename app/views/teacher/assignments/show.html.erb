@@ -1,0 +1,135 @@
+<div style="
+  max-width: 950px;
+  margin: 40px auto;
+  background: #FFFFFF;
+  border: 1px solid #B7B89F;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  padding: 40px;
+">
+
+  <!-- Assignment Header -->
+  <div style="border-bottom: 3px solid #B7B89F; margin-bottom: 24px; padding-bottom: 10px;">
+    <h1 style="
+      font-size: 26px;
+      font-weight: 800;
+      color: #2F2F2F;
+      margin-bottom: 10px;
+    ">
+      <%= @assignment.title %>
+    </h1>
+
+    <p style="color:#555; font-size:15px; margin-bottom:10px; line-height:1.5;">
+      <%= @assignment.description %>
+    </p>
+
+    <p style="font-size:14px; color:#6E7759; font-weight:600;">
+      <strong style="color:#2F2F2F;"> Due:</strong>
+      <%= @assignment.due_date&.strftime("%B %d, %Y — %I:%M %p") || "No due date" %>
+    </p>
+  </div>
+
+  <!-- Submissions Section -->
+  <div>
+    <h2 style="font-size:20px; font-weight:700; color:#2F2F2F; margin-bottom:16px;">
+      Submissions
+    </h2>
+
+    <% if @submissions.any? %>
+      <div style="
+        border: 1px solid #DADBC7;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      ">
+        <table style="width:100%; border-collapse:collapse; font-size:15px;">
+          <thead style="background:#F8F7F2; color:#2F2F2F; text-align:left;">
+            <tr>
+              <th style="padding:12px 16px; border-bottom:1px solid #DADBC7;">Student</th>
+              <th style="padding:12px 16px; border-bottom:1px solid #DADBC7;">Submitted At</th>
+              <th style="padding:12px 16px; border-bottom:1px solid #DADBC7;">Files</th>
+              <th style="padding:12px 16px; border-bottom:1px solid #DADBC7;">Grade</th>
+              <th style="padding:12px 16px; border-bottom:1px solid #DADBC7;">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% @submissions.each do |s| %>
+              <tr style="border-bottom:1px solid #E6E6E6;" onmouseover="this.style.background='#F9F9F4'" onmouseout="this.style.background='white'">
+                <td style="padding:12px 16px; color:#2F2F2F;"><%= s.student.email %></td>
+                <td style="padding:12px 16px; color:#555;">
+                  <%= s.submitted_at&.strftime("%b %d, %Y %I:%M %p") || "—" %>
+                </td>
+
+                <!-- Files -->
+                <td style="padding:12px 16px;">
+                  <% if s.files.attached? %>
+                    <ul style="margin:0; padding:0; list-style:none;">
+                      <% s.files.each do |file| %>
+                        <li style="margin-bottom:4px;">
+                          <span style="color:#2F2F2F; font-weight:500;"><%= file.filename.to_s %></span>
+                          <div style="margin-top:4px;">
+                            <%= link_to "View",
+                              rails_blob_path(file, disposition: "inline"),
+                              target: "_blank",
+                              style: "color:#2F6E3E; font-weight:600; text-decoration:none; margin-right:10px;",
+                              onmouseover: "this.style.textDecoration='underline'",
+                              onmouseout: "this.style.textDecoration='none'"
+                            %>
+                            <%= link_to "Download",
+                              rails_blob_path(file, disposition: "attachment"),
+                              style: "color:#3B6EC6; font-weight:600; text-decoration:none;",
+                              onmouseover: "this.style.textDecoration='underline'",
+                              onmouseout: "this.style.textDecoration='none'"
+                            %>
+                          </div>
+                        </li>
+                      <% end %>
+                    </ul>
+                  <% else %>
+                    <span style="color:#999; font-style:italic;">No file</span>
+                  <% end %>
+                </td>
+
+                <!-- Grade -->
+                <td style="padding:12px 16px; font-weight:600; color:<%= s.grade.present? ? '#2F2F2F' : '#999' %>;">
+                  <%= s.grade || "Not graded" %>
+                </td>
+
+                <!-- Actions -->
+                <td style="padding:12px 16px;">
+                  <%= link_to "View",
+                    teacher_course_assignment_submission_path(@course, @assignment, s),
+                    style: "color:#3B6EC6; font-weight:600; text-decoration:none; margin-right:10px;",
+                    onmouseover: "this.style.textDecoration='underline'",
+                    onmouseout: "this.style.textDecoration='none'"
+                  %>
+                  <%= link_to "Grade",
+                    edit_teacher_course_assignment_submission_path(@course, @assignment, s),
+                    style: "color:#2F6E3E; font-weight:600; text-decoration:none;",
+                    onmouseover: "this.style.textDecoration='underline'",
+                    onmouseout: "this.style.textDecoration='none'"
+                  %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p style="color:#555; font-style:italic; margin-top:10px;">
+        No submissions yet.
+      </p>
+    <% end %>
+  </div>
+
+  <!-- Back Button -->
+  <div style="margin-top: 30px;">
+    <%= link_to " Back to Course",
+      teacher_course_path(@course),
+      style: "color:#6E7759; font-weight:600; text-decoration:none; font-size:15px;",
+      onmouseover: "this.style.textDecoration='underline'",
+      onmouseout: "this.style.textDecoration='none'"
+    %>
+  </div>
+</div>

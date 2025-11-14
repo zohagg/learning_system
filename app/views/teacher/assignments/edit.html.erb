@@ -1,0 +1,46 @@
+<div class="max-w-3xl mx-auto bg-white shadow-md rounded-lg p-8 mt-8">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">Edit Assignment</h1>
+
+  <%= form_with model: [:teacher, @course, @assignment], local: true, html: { multipart: true } do |f| %>
+    <!-- Title -->
+    <div class="mb-5">
+      <%= f.label :title, class: "block text-gray-700 font-semibold mb-2" %>
+      <%= f.text_field :title, class: "border border-gray-300 rounded-lg w-full p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none" %>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-5">
+      <%= f.label :description, class: "block text-gray-700 font-semibold mb-2" %>
+      <%= f.text_area :description, rows: 4, class: "border border-gray-300 rounded-lg w-full p-2 focus:ring-2 focus:ring-blue-500 focus:outline-none" %>
+    </div>
+
+    <!-- File Upload -->
+    <div class="mb-5">
+      <%= f.label :files, "Upload Additional Files", class: "block text-gray-700 font-semibold mb-2" %>
+      <%= f.file_field :files, multiple: true, direct_upload: true, class: "border border-gray-300 rounded-lg w-full p-2 bg-gray-50 cursor-pointer focus:ring-2 focus:ring-blue-500 focus:outline-none" %>
+
+      <% if @assignment.files.attached? %>
+        <div class="mt-4">
+          <p class="font-semibold text-gray-800 mb-2">Currently Attached Files:</p>
+          <ul class="list-disc list-inside space-y-1 text-gray-700">
+            <% @assignment.files.each do |file| %>
+              <li class="flex items-center justify-between border-b border-gray-100 pb-1">
+                <span><%= file.filename %></span>
+                <div class="flex space-x-3 text-sm">
+                  <%= link_to "View", rails_blob_path(file, disposition: "inline"), target: "_blank", class: "text-blue-600 hover:underline" %>
+                  <%= link_to "Download", rails_blob_path(file, disposition: "attachment"), class: "text-green-600 hover:underline" %>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="flex items-center justify-between mt-6">
+      <%= f.submit "Update Assignment", class: "bg-blue-600 text-white font-semibold px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors" %>
+      <%= link_to "Cancel", teacher_course_assignments_path(@course), class: "text-gray-600 hover:text-blue-600 font-medium" %>
+    </div>
+  <% end %>
+</div>
